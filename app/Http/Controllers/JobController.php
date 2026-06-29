@@ -16,7 +16,6 @@ class JobController extends Controller
      $jobs =Job::all();
     return view('job/index',data: ['jobs' => $jobs ,'Name' => 'Narjis']);
 }  
-   
 }
     
 
