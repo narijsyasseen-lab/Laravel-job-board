@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\comment;
 use Illuminate\Http\Request;
 
+
 class CommentController extends Controller
 {
     /**
@@ -11,10 +12,7 @@ class CommentController extends Controller
      */
     public function index()
     {
-         //Eloquent ORM ->get all data from post table
-         $data = comment::Paginate(10); //paginate the data to 10 per page
-         //pass the data to the view
-         return view('comment.index', ['comments' => $data,"pageTitle" => "Blog"]);
+        return redirect('/blog');
     }
 
     /**
@@ -22,15 +20,21 @@ class CommentController extends Controller
      */
     public function create()
     {
-        return view('comment.create', ["pageTitle" => "Blog - Create New Comment"]);
+        return redirect('/blog');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CommentRequest $request)
     {
-        //@TODO: this willbe completed in the forms section
+        $post= Post::findOrFail($request->input('post_id'));
+        $comment = new comment();
+        $comment->author=request->input('author');
+        $comment->content=request->input('content');
+        $comment->post_id=request->input('post-id');
+        $comment->save();
+        return redirect("/blog/{$post->id}")->with('success', 'commment added successfully!');
     }
 
     /**
@@ -38,8 +42,7 @@ class CommentController extends Controller
      */
     public function show(string $id)
     {
-        $tag = Tag::findOrFail($id);
-        return view('tag.show', ['tag' => $tag, "pageTitle" => $tag->name]);
+        return redirect('/blog');
     }
 
     /**
@@ -47,7 +50,7 @@ class CommentController extends Controller
      */
     public function edit(string $id)
     {
-        return view('tag.edit', ["pageTitle" => "Blog - Edit Tag"]);
+        //
 
     }
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Post;
 use Illuminate\Http\Request;
+use App\Http\Requests\BlogPostRequest;
 
 class PostController extends Controller
 {
@@ -12,7 +13,7 @@ class PostController extends Controller
     public function index()
     {
          //Eloquent ORM ->get all data from post table
-         $data = Post::Paginate(10); //paginate the data to 10 per page
+         $data = Post::latest()->paginate(10); //paginate the data to 10 per page
          //pass the data to the view
          return view('post.index', ['posts' => $data,"pageTitle" => "Blog"]);
     }
@@ -28,14 +29,17 @@ class PostController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        //@TODO: this willbe completed in the forms section
-    }
+   public function store(BlogPostRequest $request)
+{
+    $Post = new Post();
+    $Post->title = $request->input('title');
+    $Post->author = $request->input('author');
+    $Post->body = $request->input('body');
+    $Post->published =$request->has('published') ;  
+    $Post->save(); 
+    return redirect('/blog')->with('success', 'Post created successfully!');
 
-    /**
-     * Display the specified resource.
-     */
+}
     public function show(string $id)
     {
         $post = Post::findOrFail($id);
@@ -47,16 +51,24 @@ class PostController extends Controller
      */
     public function edit(string $id)
     {
-        return view('post.edit', ["pageTitle" => "Blog - Edit Post"]);
+        $post=Post::findOrFail($id);
+        return view('post.edit', ["post"=>$post,"pageTitle" => "Blog - Edit Post " . $post-> title ]);
 
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(BlogPostRequest $request, string $id)
     {
-        //
+        
+         $Post =Post::findOrFail($id);
+         $Post->title = $request->input('title');
+         $Post->author = $request->input('author');
+         $Post->body = $request->input('body');
+         $Post->published =$request->has('published') ;
+         $Post->save(); 
+         return redirect('/blog')->with('success', 'Post Update successfully!');
     }
 
     /**
@@ -64,6 +76,8 @@ class PostController extends Controller
      */
     public function destroy(string $id)
     {
-        //TODO: this willbe completed in the forms section
+       $Post =Post::findOrFail($id);
+       $Post->delete(); 
+       return redirect('/blog')->with('success', 'Post Deleted successfully!');
     }
 }
