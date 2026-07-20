@@ -8,6 +8,9 @@ use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\TagController;
+use App\Http\Controllers\AuthController;
+
+
 
 Route::get('/', IndexController::class);
 Route::get('/about', AboutController::class);
@@ -19,4 +22,12 @@ Route::get('/job',[JobController::class, 'index']);
 Route::resource('blog', PostController::class);//->except(['destroy']);
 Route::resource('comments', CommentController::class);//->only(['show']);
 Route::resource('tags', TagController::class);
+
+Route::get('/signup',[AuthController::class,"showSignupForm"]);
+Route::get('/login',[AuthController::class,"showLoginForm"]);
 //php artisan route:list لفحص تيرمينل
+
+Route::post('/signup',[AuthController::class,'signup']);
+Route::post('/login',[AuthController::class,'login']);
+
+Route::post('/logout',[AuthController::class,'logout']);
