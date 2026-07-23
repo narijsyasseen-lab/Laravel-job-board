@@ -6,13 +6,6 @@ use App\Http\Controllers\Api\V1\AuthController;
 //use App\Http\Controllers\CommentController;
 //use App\Http\Controllers\TagController;
 
-//RESTful API routes for Post, Comment, and Tag resources
-//request => get post delete put patch
-//response => 200, 201, 204, 400, 404, 500
-//Route::post('/blog', [PostController::class, 'create']);
-  //Route::apiResource('comment', CommentApiController::class);
-    //Route::apiResource('tag', TagApiController::class);
-
     //POST /v1/auth/login
     //POST /v1/auth/refersh token
     //GET /v1/auth/me
@@ -35,3 +28,14 @@ Route::prefix('v1')->group(function () {
   
 });
 
+
+
+
+
+
+//RESTful API routes for Post, Comment, and Tag resources
+//request => get post delete put patch
+//response => 200, 201, 204, 400, 404, 500
+//Route::post('/blog', [PostController::class, 'create']);
+  //Route::apiResource('comment', CommentApiController::class);
+    //Route::apiResource('tag', TagApiController::class);

@@ -1,7 +1,7 @@
 <x-layout :title="$pageTitle">
     <form method='POST' action="/blog/{{$post->id}}">
     @csrf <!--حماية حتى شخص اخر ميستخدمها-->
-    @method('PUT') 
+    @method('Patch') 
 
     <input type="hidden" name="id" value="{{$post->id}}"/>
           

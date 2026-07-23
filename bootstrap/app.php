@@ -15,9 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->alias([
-            'onlyMe' => \App\Http\Middleware\OnlyMe::class
-        ]);
+        $middleware->alias([ 'onlyMe' => \App\Http\Middleware\OnlyMe::class, 'role' => \App\Http\Middleware\RoleMiddleware::class]);
     })
    // ->withMiddleware(function(Middleware $middleware){
        // $middleware->alias(['onlyMe'=>OnlyMe::class]);
