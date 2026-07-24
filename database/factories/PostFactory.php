@@ -22,7 +22,7 @@ class PostFactory extends Factory
             'id'    =>fake()->uuid(),
             'title' =>$this->faker->sentence(),
             'body' =>$this->faker->paragraphs(3,true),
-            'author' =>$this->faker->name,
+           // 'author' =>$this->faker->name,
             'published' =>$this->faker->boolean
         ];
     }

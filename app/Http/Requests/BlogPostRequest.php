@@ -18,7 +18,7 @@ class BlogPostRequest extends FormRequest
         
         return [
             'title' => "bail|required|string|max:255|unique:post,tile,{$this->input('id')}",
-        'author' => 'required|string|max:255',
+        //'author' => 'required|string|max:255',
         'body' => 'required|string|max:1000'
             //
         ];
@@ -27,7 +27,7 @@ class BlogPostRequest extends FormRequest
     {
         return [
             'title.required' => 'The title field is required.',
-            'author.required' => 'The author field is required.',
+          //  'author.required' => 'The author field is required.',
             'body.required' => 'The body field is required.',
         ];
     }

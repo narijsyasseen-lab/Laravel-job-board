@@ -11,7 +11,7 @@
       <h2 class="text-base/7 font-semibold text-gray-900">Edit Post:{{$post->title}}</h2>
       <p class="mt-1 text-sm/6 text-gray-600">Use this form to Update post data form  the blog</p>
       <div class="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
-        <div class="sm:col-span-3">
+        <div class="sm:col-span-full">
           <label for="title" class="block text-sm/6 font-medium text-gray-900">Title</label>
           <div class="mt-2">
             <input type="text" value="{{ old('title',$post->title) }}" name="title" id="title"
@@ -23,17 +23,6 @@
           @enderror
         </div>
 
-        <div class="sm:col-span-3">
-          <label for="author" class="block text-sm/6 font-medium text-gray-900">Author</label>
-          <div class="mt-2">
-              <input type="text" value=" {{ old('author',$post->author) }} " name="author" id="author"
-               autocomplete="family-name"
-               class="outline outline-2 {{ $errors->has('author') ? 'outline-red-500' : 'outline-gray-300' }} block w-full rounded-md border bg-white px-3 py-1.5 text-base text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 sm:text-sm/6">
-          </div>
-          @error('author')
-          <span class="mt-2 text-sm/6 text-red-600" id="author-error">{{ $message }}</span>
-          @enderror
-        </div>
         
 
         <div class="col-span-full">

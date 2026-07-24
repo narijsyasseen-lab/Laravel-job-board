@@ -23,7 +23,13 @@ class UserSeeder extends Seeder
         ]);
         User::factory()->create([
             'name' => 'Editor Man ',
-            'email' => 'editor@boss.com',
+            'email' => 'man@boss.com',
+            'role'=> 'editor',
+            'password'=>Hash::make('12345678')
+        ]);
+         User::factory()->create([
+            'name' => 'Editor Woman ',
+            'email' => 'woman@boss.com',
             'role'=> 'editor',
             'password'=>Hash::make('12345678')
         ]);

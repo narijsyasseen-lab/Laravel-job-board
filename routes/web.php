@@ -26,13 +26,23 @@ Route::post('/signup',[AuthController::class,'signup']);
 Route::post('/login',[AuthController::class,'login']);
 Route::post('/logout',[AuthController::class,'logout'])->name('logout');
 
-
   
     Route::middleware('role:admin')->group(function(){
         //Admin
+         
+        Route::delete('/blog/{post}',[ PostController::class,'destroy']);
+    });
+
+     // Editor,Admin
+    Route::middleware('role:editor,admin')->group(function(){
         Route::get('/blog/create', [PostController::class,'create']);
-        Route::post('/blog', [PostController::class,'store']); 
-        Route::delete('/blog/{id}',[ PostController::class,'destroy']);
+        Route::post('/blog', [PostController::class,'store']);
+
+        Route::middleware('can:update,post')->group(function(){
+          Route::get('/blog/{post}/edit',[ PostController::class,'edit']); 
+          Route::Patch('/blog/{post}',[ PostController::class,'update']); 
+        });
+
     });
 
 //##Protected Routes
@@ -41,14 +51,10 @@ Route::middleware('auth')->group(function(){
 
     Route::middleware('role:viewer,editor,admin')->group(function(){
         Route::get('/blog', [PostController::class,'index']);
-        Route::get('/blog/{id}',[ PostController::class,'show']);
+        Route::get('/blog/{post}',[ PostController::class,'show']);
         Route::resource('comments', CommentController::class);
     });
-    // Editor,Admin
-    Route::middleware('role:editor,admin')->group(function(){
-        Route::get('/blog/{id}/edit',[ PostController::class,'edit']);
-        Route::Patch('/blog/{id}',[ PostController::class,'update']);
-    });
+   
 
   
    

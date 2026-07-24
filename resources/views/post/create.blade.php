@@ -7,7 +7,7 @@
       <h2 class="text-base/7 font-semibold text-gray-900">Create New Post</h2>
       <p class="mt-1 text-sm/6 text-gray-600">Use this form to publish a new post to the blog</p>
       <div class="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
-        <div class="sm:col-span-3">
+        <div class="sm:col-span-full">
           <label for="title" class="block text-sm/6 font-medium text-gray-900">Title</label>
           <div class="mt-2">
             <input type="text" value="{{ old('title') }}" name="title" id="title"
@@ -18,8 +18,8 @@
           <span class="mt-2 text-sm/6 text-red-600" id="title-error">{{ $message }}</span>
           @enderror
         </div>
-
-        <div class="sm:col-span-3">
+<!-- author تعليق-->
+      <!--  <div class="sm:col-span-3">
           <label for="author" class="block text-sm/6 font-medium text-gray-900">Author</label>
           <div class="mt-2">
               <input type="text" value="{{ old('author') }}" name="author" id="author"
@@ -29,7 +29,7 @@
           @error('author')
           <span class="mt-2 text-sm/6 text-red-600" id="author-error">{{ $message }}</span>
           @enderror
-        </div>
+        </div>-->
         
 
         <div class="col-span-full">

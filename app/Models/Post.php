@@ -15,8 +15,13 @@ class Post extends Model
 
     protected $table = 'post';//table name
     //use has factory trait to use factory method
-    protected $fillable = ['title','body', 'author', 'published' ];//flelds that can be update
-    protected $guarded = ['id'];//fields that cannot be update;   
+    protected $fillable = ['title','body','published','usre_id' ];//flelds that can be update
+   
+   //user_id
+    protected $guarded = ['id'];//fields that cannot be update;  
+    public function user(){
+        return $this->belongsTo(User::class);
+    } 
 
 // php artisan make:migration create _post_table
 public function comments()

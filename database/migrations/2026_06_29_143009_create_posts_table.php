@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('body');
             $table->boolean('published');
-            $table->string('author')->after('title');
+            
             $table->timestamps();
 
         });
@@ -32,3 +32,4 @@ return new class extends Migration
         Schema::dropIfExists('post');
     }
 };
+//$table->string('author')->after('title');
